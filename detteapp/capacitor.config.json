@@ -1,0 +1,13 @@
+{
+  "appId": "app.detteapp.suivi",
+  "appName": "DetteApp",
+  "webDir": "dist",
+  "backgroundColor": "#1565c0",
+  "ios": {
+    "contentInset": "automatic",
+    "backgroundColor": "#1565c0"
+  },
+  "android": {
+    "backgroundColor": "#1565c0"
+  }
+}

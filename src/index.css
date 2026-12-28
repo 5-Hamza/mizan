@@ -1,0 +1,102 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Outfit Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --color-paper: #f3eee6;
+  --color-paper-2: #fffcf7;
+  --color-ink: #1c1714;
+  --color-ink-soft: #5f584e;
+  --color-line: #e4dacb;
+  --color-sand: #efe4d4;
+  --color-warning: #8a4b08;
+  --color-warning-bg: #f8ead3;
+  --color-danger: #9f1239;
+  --color-moss: #14312c;
+  --color-cream: #f6edd8;
+  --color-gold: #e6c98a;
+  --color-copper: #9a3f24;
+  --color-copper-deep: #7c3018;
+}
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+  --color-paper: #141210;
+  --color-paper-2: #1e1b18;
+  --color-ink: #f4efe6;
+  --color-ink-soft: #c9c0b4;
+  --color-line: #3a342c;
+  --color-sand: #2a251f;
+  --color-warning: #f6d7a2;
+  --color-warning-bg: #3f3018;
+  --color-danger: #fb7185;
+}
+
+@layer base {
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-color: var(--color-paper);
+    background-image: radial-gradient(
+      920px 420px at 100% -10%,
+      color-mix(in srgb, var(--color-gold) 32%, transparent),
+      transparent 68%
+    );
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-copper);
+    outline-offset: 2px;
+  }
+
+  aside :focus-visible,
+  .on-dark :focus-visible {
+    outline-color: var(--color-gold);
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-gold) 65%, var(--color-copper));
+    color: #1c1714;
+  }
+
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer components {
+  .panel {
+    background: var(--color-paper-2);
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
