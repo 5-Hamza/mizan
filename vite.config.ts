@@ -9,7 +9,6 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      injectRegister: false,
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
         name: 'Mizan — Stock et zakat',
@@ -32,8 +31,6 @@ export default defineConfig({
         // Le wasm de SQLite et les polices doivent être en cache pour l’usage hors ligne.
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,wasm,webmanifest}'],
         navigateFallback: 'index.html',
-        cleanupOutdatedCaches: true,
-        importScripts: ['sw-reload.js'],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
       },
     }),

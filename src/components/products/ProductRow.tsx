@@ -1,6 +1,6 @@
 import type { Product } from '../../types/index.ts';
 import { lineValue } from '../../utils/calculations.ts';
-import { formatCurrency, formatDate, formatQuantity } from '../../utils/formatters.ts';
+import { displayText, formatCurrency, formatDate, formatQuantity } from '../../utils/formatters.ts';
 import { isLowStock } from '../../utils/products.ts';
 import { Button } from '../ui/Button.tsx';
 import { Td, Th, Tr } from '../ui/Table.tsx';
@@ -21,18 +21,20 @@ export function ProductRow({ product, onEdit, onDelete, onAdjust }: ProductRowPr
     <Tr className={low ? 'bg-warning-bg' : undefined}>
       <Th scope="row" className="font-medium text-ink">
         <span className="block">{product.name}</span>
-        <time className="mt-0.5 block text-sm font-normal text-ink-soft" dateTime={product.createdAt}>
-          {formatDate(product.createdAt)}
-        </time>
         {out || low ? (
           <span className="mt-1 block">
             <StockBadge out={out} low={low} />
           </span>
         ) : null}
       </Th>
+      <Td>{displayText(product.category)}</Td>
       <Td className="text-right tabular-nums">{formatQuantity(product.quantity)}</Td>
       <Td className="text-right tabular-nums">{formatCurrency(product.unitPrice)}</Td>
       <Td className="text-right tabular-nums">{formatCurrency(lineValue(product.quantity, product.unitPrice))}</Td>
+      <Td className="text-right tabular-nums">
+        {product.alertThreshold === null ? '—' : formatQuantity(product.alertThreshold)}
+      </Td>
+      <Td className="whitespace-nowrap">{formatDate(product.createdAt)}</Td>
       <Td>
         <div className="flex flex-nowrap justify-end gap-1">
           <Button

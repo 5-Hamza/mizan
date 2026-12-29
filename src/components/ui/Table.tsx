@@ -1,20 +1,12 @@
 import type { HTMLAttributes, ReactNode, TdHTMLAttributes, ThHTMLAttributes } from 'react';
 import { cx } from '../../utils/classNames.ts';
 
-export function Table({
-  children,
-  caption,
-  className,
-}: {
-  children: ReactNode;
-  caption: string;
-  className?: string;
-}) {
+export function Table({ children, caption }: { children: ReactNode; caption: string }) {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)]">
       {/* contain-paint empêche le tableau large d'élargir le défilement de la page. */}
       <div className="contain-paint overflow-x-auto">
-        <table className={cx('w-full border-collapse text-left', className ?? 'min-w-[52rem]')}>
+        <table className="w-full min-w-[52rem] border-collapse text-left">
           <caption className="sr-only">{caption}</caption>
           {children}
         </table>
